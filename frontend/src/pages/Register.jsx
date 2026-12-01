@@ -22,6 +22,16 @@ export default function Register() {
     event.preventDefault();
     setError("");
     setSuccess(false);
+    // Provide immediate feedback for incomplete email addresses.
+    // Server-side validation remains authoritative.
+    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s.]+$/;
+
+    if (!emailPattern.test(formData.email.trim())) {
+      setError(
+        "Please enter a valid email address (e.g., name@example.com)."
+      );
+      return;
+    }
     if (formData.password !== formData.confirmPassword) {
       setError("Passwords do not match.");
       return;
