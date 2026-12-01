@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
  * Defines the information required to register
  * a new NLIC Connect member account.
  *
- * Includes validation rules to ensure that
+ * Includes server-side validation rules to ensure
  * submitted registration data is acceptable.
  *
  * @author James Pinto
@@ -24,8 +24,12 @@ public record RegistrationRequest(
     @Size(max = 50, message = "Last name cannot exceed 50 characters")
     String lastName,
 
+    // Require an email address with a complete domain.
     @NotBlank(message = "Email address is required")
-    @Email(message = "Please enter a valid email address")
+    @Email(
+        regexp = "^[^@\\s]+@[^@\\s]+\\.[^@\\s.]+$",
+        message = "Please enter a valid email address with a domain extension"
+    )
     @Size(max = 100, message = "Email cannot exceed 100 characters")
     String email,
 

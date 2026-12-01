@@ -17,6 +17,7 @@ import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import jakarta.servlet.DispatcherType;
 
 /**
  * Configures authentication, authorization, sessions,
@@ -55,6 +56,12 @@ public class SecurityConfig {
 
         // Configure public and protected endpoints.
         http.authorizeHttpRequests(authorize -> authorize
+
+                // Allow internal error dispatches so validation
+                // errors return the appropriate HTTP status.
+                .dispatcherTypeMatchers(
+                        DispatcherType.ERROR
+                ).permitAll()
 
                 // Public authentication endpoints.
                 .requestMatchers(
