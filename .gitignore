@@ -7,6 +7,9 @@ backend/src/main/resources/application.properties
 # Backend build output
 backend/target/
 
+# Local development backup files
+*.bak
+
 # Frontend dependencies and build output
 frontend/node_modules/
 frontend/dist/
