@@ -33,4 +33,9 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     /** Count accounts not disabled by administrators. */
     long countByActiveTrue();
+
+    /**
+     * Checks whether an account is currently active.
+     */
+    boolean existsByEmailAndActiveTrue(String email);
 }

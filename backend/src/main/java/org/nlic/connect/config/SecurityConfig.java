@@ -13,6 +13,8 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -33,7 +35,8 @@ public class SecurityConfig {
      */
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http,
+            UserDetailsService userDetailsService) throws Exception {
 
         // Allow communication with the React frontend.
         http.cors(cors ->
@@ -170,6 +173,12 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/dashboard", "/api/admin/dashboard/**")
                     .hasRole("ADMIN")
 
+                // Member and role management is restricted to administrators.
+                .requestMatchers(
+                        "/api/admin/members",
+                        "/api/admin/members/**"
+                ).hasRole("ADMIN")
+
                 // Leader/admin event management; checked by Spring Security.
                 .requestMatchers("/api/admin/events", "/api/admin/events/**")
                     .hasAnyRole("ADMIN", "LEADER")
@@ -198,6 +207,14 @@ public class SecurityConfig {
                 )
         );
 
+        // Verify that authenticated sessions reflect
+        // current account status and authorization roles.
+        http.addFilterBefore(
+                new AccountSessionValidationFilter(
+                        userDetailsService
+                ),
+                AuthorizationFilter.class
+        );
         return http.build();
     }
 
