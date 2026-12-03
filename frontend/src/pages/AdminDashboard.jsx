@@ -33,6 +33,7 @@ function displayTime(date) {
 }
 
 const actions = [
+  { to: "/admin/members", icon: "members", label: "Manage Members" },
   { to: "/manage/events", icon: "events", label: "Manage Events" },
   { to: "/prayer", icon: "prayer", label: "View Prayer Requests" },
   { to: "/volunteer", icon: "volunteer", label: "Volunteer Opportunities" },
@@ -92,11 +93,12 @@ export default function AdminDashboard() {
         <aside className="admin-dashboard-sidebar" aria-label="Administrative dashboard navigation">
           <div className="admin-dashboard-sidebar-brand">NLIC CONNECT <small>CHURCH ADMINISTRATION</small></div>
           <Link className="admin-side-link selected" to="/admin/dashboard"><DashboardIcon name="activity" size={18}/> Dashboard</Link>
+          <Link className="admin-side-link" to="/admin/members"><DashboardIcon name="members" size={18}/> Members</Link>
           <Link className="admin-side-link" to="/manage/events"><DashboardIcon name="events" size={18}/> Events</Link>
           <Link className="admin-side-link" to="/prayer"><DashboardIcon name="prayer" size={18}/> Prayer Requests</Link>
           <Link className="admin-side-link" to="/new-life-path"><DashboardIcon name="path" size={18}/> New Life Path</Link>
           <Link className="admin-side-link" to="/volunteer"><DashboardIcon name="volunteer" size={18}/> Volunteer</Link>
-          <div className="admin-dashboard-sidebar-foot">Administrative overview<br/>NLIC Connect · Milestone 5</div>
+          <div className="admin-dashboard-sidebar-foot">Administrative overview<br/>NLIC Connect · Administration</div>
         </aside>
 
         <div className="admin-dashboard-main">
@@ -142,6 +144,7 @@ export default function AdminDashboard() {
 
                 <section className="admin-dashboard-panel" aria-labelledby="admin-modules-heading">
                   <div className="admin-panel-heading"><h2 id="admin-modules-heading">Church Modules</h2><span>Available pages</span></div>
+                  <div className="admin-module-row"><DashboardIcon name="members" size={17}/> Member management <Link to="/admin/members">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="events" size={17}/> Event management <Link to="/manage/events">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="prayer" size={17}/> Prayer requests <Link to="/prayer">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="volunteer" size={17}/> Volunteer opportunities <Link to="/volunteer">Open →</Link></div>

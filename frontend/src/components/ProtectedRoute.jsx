@@ -1,21 +1,24 @@
 
 import { useEffect, useState } from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, Link } from "react-router-dom";
 
 /**
- * Protects NLIC Connect pages from
- * unauthenticated visitors.
+ * Protects authenticated application routes and
+ * optionally requires a specific authorization role.
  *
- * Checks the authenticated session using
- * the Spring Boot backend.
+ * Backend authorization remains authoritative.
+ *
+ * @author James Pinto
  */
-function ProtectedRoute() {
+function ProtectedRoute({ requiredRole = null }) {
   const [authStatus, setAuthStatus] = useState("checking");
 
   useEffect(() => {
     const controller = new AbortController();
 
     async function checkAuthentication() {
+      setAuthStatus("checking");
+
       try {
         const response = await fetch(
           "http://localhost:8080/api/auth/me",
@@ -26,18 +29,30 @@ function ProtectedRoute() {
           }
         );
 
-        if (!controller.signal.aborted) {
-          setAuthStatus(
-            response.ok ? "authenticated" : "unauthenticated"
-          );
+        if (!response.ok) {
+          if (!controller.signal.aborted) {
+            setAuthStatus("unauthenticated");
+          }
+          return;
         }
-      } catch (error) {
-        if (!controller.signal.aborted) {
-          console.error(
-            "Authentication check failed:",
-            error
-          );
 
+        const identity = await response.json();
+
+        if (controller.signal.aborted) return;
+
+        // Verify any role required by the route.
+        if (
+          requiredRole &&
+          !identity.roles?.includes(requiredRole)
+        ) {
+          setAuthStatus("forbidden");
+          return;
+        }
+
+        setAuthStatus("authenticated");
+
+      } catch {
+        if (!controller.signal.aborted) {
           setAuthStatus("unauthenticated");
         }
       }
@@ -46,12 +61,12 @@ function ProtectedRoute() {
     checkAuthentication();
 
     return () => controller.abort();
-  }, []);
+  }, [requiredRole]);
 
-  // Wait for the backend to verify the session.
   if (authStatus === "checking") {
     return (
       <div
+        role="status"
         style={{
           textAlign: "center",
           padding: "80px 20px",
@@ -63,12 +78,38 @@ function ProtectedRoute() {
     );
   }
 
-  // Redirect unauthenticated visitors.
   if (authStatus === "unauthenticated") {
     return <Navigate to="/login" replace />;
   }
 
-  // Display protected pages for authenticated users.
+  if (authStatus === "forbidden") {
+    return (
+      <section
+        style={{
+          textAlign: "center",
+          padding: "80px 20px",
+        }}
+      >
+        <h1>Access Restricted</h1>
+
+        <p role="alert">
+          You do not have permission to access this page.
+        </p>
+
+        <Link
+          to="/"
+          style={{
+            color: "#805811",
+            fontWeight: 700,
+            textDecoration: "underline",
+          }}
+        >
+          Return to Member Dashboard
+        </Link>
+      </section>
+    );
+  }
+
   return <Outlet />;
 }
 
