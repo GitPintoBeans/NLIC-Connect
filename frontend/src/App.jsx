@@ -12,9 +12,12 @@ import AdminMembers from "./pages/AdminMembers";
 import PrayerRequests from "./pages/PrayerRequests";
 import Volunteer from "./pages/Volunteer";
 import NewLifePath from "./pages/NewLifePath";
+import ManageNewLifePath from "./pages/ManageNewLifePath";
 import AuthPortal from "./pages/AuthPortal";
 
 import "./App.css";
+
+const LEADERSHIP_ROLES = ["ROLE_ADMIN", "ROLE_LEADER"];
 
 /**
  * Defines the main routing structure and authentication
@@ -40,7 +43,16 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/events" element={<Events />} />
             <Route path="/manage/events" element={<ManageEvents />} />
-            {/* Administrator-only application pages */}
+          {/* Leadership-only discipleship management */}
+          <Route element={
+            <ProtectedRoute requiredRole={LEADERSHIP_ROLES} />
+          }>
+            <Route
+              path="/manage/new-life-path"
+              element={<ManageNewLifePath />}
+            />
+          </Route>
+          {/* Administrator-only application pages */}
           <Route element={
             <ProtectedRoute requiredRole="ROLE_ADMIN" />
           }>

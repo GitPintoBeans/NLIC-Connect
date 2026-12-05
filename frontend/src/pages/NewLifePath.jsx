@@ -8,53 +8,60 @@ function NewLifePath() {
   const [updatingStep, setUpdatingStep] = useState(null);
 
   useEffect(() => {
-    loadNewLifePath();
-  }, []);
+    const controller = new AbortController();
 
-  async function loadNewLifePath() {
-    try {
-      setLoading(true);
-      setError("");
+    async function loadNewLifePath() {
+      try {
+        const [stepsResponse, progressResponse] = await Promise.all([
+          fetch("http://localhost:8080/api/new-life-path/steps", {
+            credentials: "include",
+            signal: controller.signal,
+          }),
 
-      const [stepsResponse, progressResponse] =
-        await Promise.all([
-          fetch(
-            "http://localhost:8080/api/new-life-path/steps",
-            {
-              credentials: "include",
-            }
-          ),
-
-          fetch(
-            "http://localhost:8080/api/new-life-path/progress/me",
-            {
-              credentials: "include",
-            }
-          ),
+          fetch("http://localhost:8080/api/new-life-path/progress/me", {
+            credentials: "include",
+            signal: controller.signal,
+          }),
         ]);
 
-      if (!stepsResponse.ok || !progressResponse.ok) {
-        throw new Error("Unable to load New Life Path.");
+        if (!stepsResponse.ok || !progressResponse.ok) {
+          throw new Error("Unable to load New Life Path.");
+        }
+
+        const stepsData = await stepsResponse.json();
+        const progressData = await progressResponse.json();
+
+        if (!controller.signal.aborted) {
+          setSteps(stepsData);
+          setProgress(progressData);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          console.error(err);
+
+          setError("New Life Path could not be loaded at this time.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
-
-      const stepsData = await stepsResponse.json();
-      const progressData = await progressResponse.json();
-
-      setSteps(stepsData);
-      setProgress(progressData);
-    } catch (err) {
-      console.error(err);
-      setError("New Life Path could not be loaded at this time.");
-    } finally {
-      setLoading(false);
     }
-  }
+
+    loadNewLifePath();
+
+    return () => controller.abort();
+  }, []);
 
   function isCompleted(stepId) {
     return progress.some(
-      (item) =>
-        item.stepId === stepId &&
-        item.status === "COMPLETED"
+      (item) => item.stepId === stepId && item.status === "COMPLETED",
+    );
+  }
+
+  function isPending(stepId) {
+    return progress.some(
+      (item) => item.stepId === stepId && item.status === "PENDING_REVIEW",
     );
   }
 
@@ -64,18 +71,13 @@ function NewLifePath() {
       setError("");
 
       // Retrieve a CSRF token for the current session.
-      const csrfResponse = await fetch(
-        "http://localhost:8080/api/auth/csrf",
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
+      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+        method: "GET",
+        credentials: "include",
+      });
 
       if (!csrfResponse.ok) {
-        throw new Error(
-          "Unable to initialize secure progress update."
-        );
+        throw new Error("Unable to initialize secure progress update.");
       }
 
       const csrf = await csrfResponse.json();
@@ -89,7 +91,7 @@ function NewLifePath() {
           headers: {
             [csrf.headerName]: csrf.token,
           },
-        }
+        },
       );
 
       if (!response.ok) {
@@ -101,35 +103,31 @@ function NewLifePath() {
       // Update the member's progress on the page.
       setProgress((currentProgress) => {
         const existingIndex = currentProgress.findIndex(
-          (item) => item.stepId === stepId
+          (item) => item.stepId === stepId,
         );
 
         if (existingIndex >= 0) {
           return currentProgress.map((item) =>
-            item.stepId === stepId ? savedProgress : item
+            item.stepId === stepId ? savedProgress : item,
           );
         }
 
         return [...currentProgress, savedProgress];
       });
-
     } catch (err) {
       console.error("New Life Path progress error:", err);
       setError("Your progress could not be updated.");
-
     } finally {
       setUpdatingStep(null);
     }
   }
 
   const completedCount = steps.filter((step) =>
-    isCompleted(step.stepId)
+    isCompleted(step.stepId),
   ).length;
 
   const progressPercent =
-    steps.length > 0
-      ? Math.round((completedCount / steps.length) * 100)
-      : 0;
+    steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
 
   return (
     <main className="new-life-path-page">
@@ -138,9 +136,8 @@ function NewLifePath() {
           <p className="section-label">GROW IN YOUR FAITH</p>
           <h1>The New Life Path</h1>
           <p>
-            A step-by-step journey designed to help you grow spiritually,
-            build community, discover your God-given purpose, and make a
-            difference.
+            A step-by-step journey designed to help you grow spiritually, build
+            community, discover your God-given purpose, and make a difference.
           </p>
         </div>
       </section>
@@ -160,29 +157,37 @@ function NewLifePath() {
           </div>
         </div>
 
-        <div className="path-progress-bar">
+        <div
+          className="path-progress-bar"
+          role="progressbar"
+          aria-label="New Life Path completion"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progressPercent}
+        >
           <div
             className="path-progress-fill"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
-        {error && <div className="path-error">{error}</div>}
+        {error && (
+          <div className="path-error" role="alert">
+            {error}
+          </div>
+        )}
 
         {loading ? (
-          <div className="path-loading">
-            Loading your New Life Path...
-          </div>
+          <div className="path-loading">Loading your New Life Path...</div>
         ) : (
           <div className="path-steps">
             {steps.map((step) => {
               const completed = isCompleted(step.stepId);
+              const pending = isPending(step.stepId);
 
               return (
                 <article
-                  className={`path-step-card ${
-                    completed ? "completed" : ""
-                  }`}
+                  className={`path-step-card ${completed ? "completed" : ""}`}
                   key={step.stepId}
                 >
                   <div className="path-step-number">
@@ -190,9 +195,7 @@ function NewLifePath() {
                   </div>
 
                   <div className="path-step-body">
-                    <p className="path-category">
-                      {step.category}
-                    </p>
+                    <p className="path-category">{step.category}</p>
 
                     <h3>{step.title}</h3>
 
@@ -203,19 +206,28 @@ function NewLifePath() {
                       className={
                         completed
                           ? "path-completed-button"
-                          : "path-action-button"
+                          : pending
+                            ? "path-pending-button"
+                            : "path-action-button"
                       }
-                      disabled={
-                        completed || updatingStep === step.stepId
-                      }
+                      disabled={completed || pending || updatingStep !== null}
                       onClick={() => completeStep(step.stepId)}
                     >
                       {completed
                         ? "Step Completed"
-                        : updatingStep === step.stepId
-                        ? "Saving..."
-                        : "Mark as Complete"}
+                        : pending
+                          ? "Awaiting Leadership Approval"
+                          : updatingStep === step.stepId
+                            ? "Submitting..."
+                            : "Submit for Review"}
                     </button>
+
+                    {pending && (
+                      <p className="path-review-note" role="status">
+                        Your milestone has been submitted. A ministry leader
+                        will review your progress.
+                      </p>
+                    )}
                   </div>
                 </article>
               );

@@ -1090,6 +1090,33 @@ a {
   }
 }
 
+/* New Life Path approval workflow */
+
+.path-pending-button {
+  margin-top: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 18px;
+  border: 1px solid #d9bd82;
+  border-radius: 4px;
+  background: #f5ead2;
+  color: #805811;
+  font-weight: 700;
+  cursor: default;
+}
+
+.path-step-body > p.path-review-note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #805811;
+}
+
+.path-action-button:focus-visible {
+  outline: 3px solid #986713;
+  outline-offset: 3px;
+}
+
 /* =========================================================
    VOLUNTEER PAGE
    ========================================================= */

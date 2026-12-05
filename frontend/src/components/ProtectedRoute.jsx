@@ -43,7 +43,10 @@ function ProtectedRoute({ requiredRole = null }) {
         // Verify any role required by the route.
         if (
           requiredRole &&
-          !identity.roles?.includes(requiredRole)
+          !(Array.isArray(requiredRole)
+            ? requiredRole
+            : [requiredRole]
+          ).some((role) => identity.roles?.includes(role))
         ) {
           setAuthStatus("forbidden");
           return;

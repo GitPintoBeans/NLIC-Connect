@@ -37,7 +37,7 @@ const actions = [
   { to: "/manage/events", icon: "events", label: "Manage Events" },
   { to: "/prayer", icon: "prayer", label: "View Prayer Requests" },
   { to: "/volunteer", icon: "volunteer", label: "Volunteer Opportunities" },
-  { to: "/new-life-path", icon: "path", label: "New Life Path" },
+  { to: "/manage/new-life-path", icon: "path", label: "ManageNew Life Path" },
 ];
 
 /** Role-protected, read-only reporting modeled on Figure 13 of the approved design. */
@@ -96,7 +96,7 @@ export default function AdminDashboard() {
           <Link className="admin-side-link" to="/admin/members"><DashboardIcon name="members" size={18}/> Members</Link>
           <Link className="admin-side-link" to="/manage/events"><DashboardIcon name="events" size={18}/> Events</Link>
           <Link className="admin-side-link" to="/prayer"><DashboardIcon name="prayer" size={18}/> Prayer Requests</Link>
-          <Link className="admin-side-link" to="/new-life-path"><DashboardIcon name="path" size={18}/> New Life Path</Link>
+          <Link className="admin-side-link" to="/manage/new-life-path"><DashboardIcon name="path" size={18}/> New Life Path</Link>
           <Link className="admin-side-link" to="/volunteer"><DashboardIcon name="volunteer" size={18}/> Volunteer</Link>
           <div className="admin-dashboard-sidebar-foot">Administrative overview<br/>NLIC Connect · Administration</div>
         </aside>
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
                   <div className="admin-module-row"><DashboardIcon name="events" size={17}/> Event management <Link to="/manage/events">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="prayer" size={17}/> Prayer requests <Link to="/prayer">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="volunteer" size={17}/> Volunteer opportunities <Link to="/volunteer">Open →</Link></div>
-                  <div className="admin-module-row"><DashboardIcon name="path" size={17}/> New Life Path <Link to="/new-life-path">Open →</Link></div>
+                  <div className="admin-module-row"><DashboardIcon name="path" size={17}/> New Life Path <Link to="/manage/new-life-path">Open →</Link></div>
                   <p className="admin-panel-caption">Links indicate available pages, not infrastructure uptime.</p>
                 </section>
 
@@ -161,7 +161,7 @@ export default function AdminDashboard() {
                 </section>
 
                 <section className="admin-dashboard-panel" aria-labelledby="admin-path-heading">
-                  <div className="admin-panel-heading"><h2 id="admin-path-heading">New Life Path Participation</h2><Link to="/new-life-path">View Path →</Link></div>
+                  <div className="admin-panel-heading"><h2 id="admin-path-heading">New Life Path Participation</h2><Link to="/manage/new-life-path">View Path →</Link></div>
                   <div className="admin-path-total"><strong>{s.newLifePathParticipants ?? 0}</strong><span>accounts with one or more completed steps</span></div>
                   <div className="admin-progress-label"><span>Share of active accounts participating</span><strong>{participantPct}%</strong></div>
                   <div className="admin-progress-track" role="progressbar" aria-valuenow={participantPct} aria-valuemin={0} aria-valuemax={100} aria-label="Share of active accounts with a completed New Life Path step"><div style={{ width: `${participantPct}%` }}/></div>
