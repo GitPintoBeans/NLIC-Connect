@@ -133,6 +133,13 @@ public class SecurityConfig {
                         "/api/volunteer/signups/**"
                 ).hasRole("ADMIN")
 
+                // New Life Path leadership management is restricted
+                // to administrators and authorized ministry leaders.
+                .requestMatchers(
+                        "/api/new-life-path/management",
+                        "/api/new-life-path/management/**"
+                ).hasAnyRole("ADMIN", "LEADER")
+
                 // Authenticated members can view
                 // their own New Life Path progress.
                 .requestMatchers(

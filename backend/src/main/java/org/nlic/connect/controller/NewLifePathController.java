@@ -1,9 +1,14 @@
 
 package org.nlic.connect.controller;
 
+import jakarta.validation.Valid;
+
+import org.nlic.connect.dto.NewLifePathParticipantResponse;
+import org.nlic.connect.dto.NewLifePathReviewRequest;
 import org.nlic.connect.model.NewLifePathProgress;
 import org.nlic.connect.model.NewLifePathStep;
 import org.nlic.connect.service.NewLifePathService;
+import org.nlic.connect.dto.NewLifePathReviewResponse;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -12,8 +17,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * REST controller for managing New Life Path
- * steps and authenticated member progress.
+ * REST controller for personal discipleship progress
+ * and authorized New Life Path leadership management.
  *
  * @author James Pinto
  */
@@ -23,9 +28,6 @@ public class NewLifePathController {
 
     private final NewLifePathService newLifePathService;
 
-    /**
-     * Constructor-based dependency injection.
-     */
     public NewLifePathController(
             NewLifePathService newLifePathService) {
 
@@ -33,8 +35,7 @@ public class NewLifePathController {
     }
 
     /**
-     * Retrieves all currently active
-     * New Life Path steps.
+     * Retrieves all active discipleship steps.
      */
     @GetMapping("/steps")
     public List<NewLifePathStep> getSteps() {
@@ -43,10 +44,7 @@ public class NewLifePathController {
     }
 
     /**
-     * Retrieves progress belonging to the
-     * currently authenticated member.
-     *
-     * GET /api/new-life-path/progress/me
+     * Retrieves the authenticated member's progress.
      */
     @GetMapping("/progress/me")
     public List<NewLifePathProgress> getMyProgress(
@@ -58,29 +56,27 @@ public class NewLifePathController {
     }
 
     /**
-     * Marks a step complete for the
-     * currently authenticated member.
+     * Submits a personal milestone for review.
      *
-     * POST /api/new-life-path/progress/me/{stepId}/complete
+     * Retains the existing endpoint for compatibility
+     * with the current frontend.
      */
     @PostMapping("/progress/me/{stepId}/complete")
     public ResponseEntity<NewLifePathProgress> completeMyStep(
             @PathVariable Long stepId,
             Authentication authentication) {
 
-        NewLifePathProgress progress =
+        return ResponseEntity.ok(
                 newLifePathService.completeCurrentMemberStep(
                         authentication.getName(),
                         stepId
-                );
-
-        return ResponseEntity.ok(progress);
+                )
+        );
     }
 
     /**
-     * Retrieves progress for a specified user.
-     *
-     * Restricted to ADMIN through SecurityConfig.
+     * Retrieves another member's progress.
+     * Existing administrator-only endpoint.
      */
     @GetMapping("/progress/{userId}")
     public List<NewLifePathProgress> getProgress(
@@ -90,17 +86,59 @@ public class NewLifePathController {
     }
 
     /**
-     * Marks a step complete for a specified user.
-     *
-     * Restricted to ADMIN through SecurityConfig.
+     * Retains the existing administrator endpoint
+     * while enforcing the new review safeguards.
      */
     @PostMapping("/progress/{userId}/{stepId}/complete")
     public ResponseEntity<NewLifePathProgress> completeStep(
             @PathVariable Long userId,
-            @PathVariable Long stepId) {
+            @PathVariable Long stepId,
+            Authentication authentication) {
 
         return ResponseEntity.ok(
-                newLifePathService.completeStep(userId, stepId)
+                newLifePathService.reviewMemberStep(
+                        authentication.getName(),
+                        userId,
+                        stepId,
+                        "RECORD"
+                )
+        );
+    }
+
+    /**
+     * Retrieves active participants and their progress.
+     * Restricted to ADMIN and LEADER.
+     */
+    @GetMapping("/management/participants")
+    public List<NewLifePathParticipantResponse> getParticipants(
+            Authentication authentication) {
+
+        return newLifePathService.getParticipants(
+                authentication.getName()
+        );
+    }
+
+    /**
+     * Reviews or records a member's milestone.
+     * Restricted to ADMIN and LEADER.
+     */
+    @PutMapping("/management/{userId}/{stepId}/review")
+    public ResponseEntity<NewLifePathReviewResponse> reviewStep(
+            @PathVariable Long userId,
+            @PathVariable Long stepId,
+            @Valid @RequestBody NewLifePathReviewRequest request,
+            Authentication authentication) {
+
+        NewLifePathProgress progress =
+                newLifePathService.reviewMemberStep(
+                        authentication.getName(),
+                        userId,
+                        stepId,
+                        request.decision()
+                );
+
+        return ResponseEntity.ok(
+                NewLifePathReviewResponse.from(progress)
         );
     }
 }
