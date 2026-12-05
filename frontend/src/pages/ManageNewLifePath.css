@@ -1,0 +1,176 @@
+
+.nlp-management {
+  min-width: 0;
+}
+
+.nlp-back {
+  color: #805811;
+  font-weight: 650;
+  display: inline-block;
+  margin-bottom: 18px;
+}
+
+.nlp-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.nlp-metric {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dedbd4;
+  border-top: 3px solid #c99528;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nlp-metric span {
+  color: #615d55;
+  font-size: 0.85rem;
+}
+
+.nlp-metric strong {
+  font-size: 2rem;
+  color: #151515;
+}
+
+.nlp-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.nlp-filters label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.nlp-filters input,
+.nlp-filters select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  background: white;
+  border: 1px solid #c9c5bc;
+  border-radius: 5px;
+  color: #171717;
+  font: inherit;
+}
+
+.nlp-count {
+  color: #68645b;
+  font-size: 0.8rem;
+}
+
+.nlp-table {
+  min-width: 760px;
+}
+
+.nlp-management .manage-table-wrap {
+  max-width: 100%;
+}
+
+.nlp-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nlp-not_started {
+  background: #eeece8;
+  color: #5d5951;
+}
+
+.nlp-in_progress {
+  background: #e5edf6;
+  color: #345a80;
+}
+
+.nlp-pending_review {
+  background: #f6ead1;
+  color: #805811;
+}
+
+.nlp-completed {
+  background: #e2efe5;
+  color: #267048;
+}
+
+.nlp-complete {
+  color: #267048;
+  font-weight: 650;
+  font-size: 0.8rem;
+}
+
+.nlp-management button:focus-visible,
+.nlp-management a:focus-visible,
+.nlp-management input:focus-visible,
+.nlp-management select:focus-visible,
+.nlp-management .manage-table-wrap:focus-visible {
+  outline: 3px solid #986713;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .nlp-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* Participant identification */
+
+.nlp-management .nlp-table td .nlp-member-id {
+  display: block;
+  margin-top: 5px;
+  color: #68645b;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Mobile table guidance */
+
+.nlp-mobile-hint {
+  display: none;
+  font-size: 0.8rem;
+  color: #68645b;
+  line-height: 1.5;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 800px) {
+  .nlp-mobile-hint {
+    display: block;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .nlp-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .nlp-metric {
+    padding: 14px;
+  }
+
+  .nlp-metric strong {
+    font-size: 1.7rem;
+  }
+}
