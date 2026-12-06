@@ -13,12 +13,12 @@ function NewLifePath() {
     async function loadNewLifePath() {
       try {
         const [stepsResponse, progressResponse] = await Promise.all([
-          fetch("http://localhost:8080/api/new-life-path/steps", {
+          fetch("/api/new-life-path/steps", {
             credentials: "include",
             signal: controller.signal,
           }),
 
-          fetch("http://localhost:8080/api/new-life-path/progress/me", {
+          fetch("/api/new-life-path/progress/me", {
             credentials: "include",
             signal: controller.signal,
           }),
@@ -71,7 +71,7 @@ function NewLifePath() {
       setError("");
 
       // Retrieve a CSRF token for the current session.
-      const csrfResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const csrfResponse = await fetch("/api/auth/csrf", {
         method: "GET",
         credentials: "include",
       });
@@ -84,7 +84,7 @@ function NewLifePath() {
 
       // Complete the step for the authenticated member.
       const response = await fetch(
-        `http://localhost:8080/api/new-life-path/progress/me/${stepId}/complete`,
+        `/api/new-life-path/progress/me/${stepId}/complete`,
         {
           method: "POST",
           credentials: "include",

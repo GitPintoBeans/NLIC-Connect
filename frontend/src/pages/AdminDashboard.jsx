@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./AdminDashboard.css";
 
-const API = "http://localhost:8080";
+const API = "";
 
 /** Small neutral icons that match the original Milestone 3 dashboard wireframe. */
 function DashboardIcon({ name, size = 23 }) {

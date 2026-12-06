@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import "./ManageEvents.css";
 import "./ManageVolunteer.css";
 
-const API = "http://localhost:8080";
+const API = "";
 const MANAGEMENT = "/api/volunteer/management";
 
 const EMPTY_FORM = {

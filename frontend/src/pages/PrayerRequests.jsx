@@ -14,7 +14,7 @@ function PrayerRequests() {
   const [error, setError] = useState("");
 
   const loadPrayerRequests = () => {
-    fetch("http://localhost:8080/api/prayer-requests/public", {
+    fetch("/api/prayer-requests/public", {
       credentials: "include",
     })
       .then((response) => {
@@ -63,7 +63,7 @@ function PrayerRequests() {
     try {
       // Retrieve a CSRF token for the current session.
       const csrfResponse = await fetch(
-        "http://localhost:8080/api/auth/csrf",
+        "/api/auth/csrf",
         {
           method: "GET",
           credentials: "include",
@@ -78,7 +78,7 @@ function PrayerRequests() {
 
       // Submit the prayer request as the authenticated member.
       const response = await fetch(
-        "http://localhost:8080/api/prayer-requests",
+        "/api/prayer-requests",
         {
           method: "POST",
           credentials: "include",

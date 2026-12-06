@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import "./ManageEvents.css";
 import "./ManageNewLifePath.css";
 
-const API = "http://localhost:8080";
+const API = "";
 const PATH_API = "/api/new-life-path";
 
 const STATUS_LABELS = {

@@ -8,7 +8,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const API_BASE_URL = "http://localhost:8080";
+  const API_BASE_URL = "";
 
   async function handleLogin(event) {
     event.preventDefault();

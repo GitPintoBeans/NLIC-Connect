@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./ManageEvents.css";
 
-const API = "http://localhost:8080";
+const API = "";
 const emptyForm = {
   title: "",
   description: "",

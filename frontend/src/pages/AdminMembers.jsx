@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./AdminMembers.css";
 
-const API = "http://localhost:8080";
+const API = "";
 const ROLES = ["MEMBER", "LEADER", "ADMIN"];
 
 /**

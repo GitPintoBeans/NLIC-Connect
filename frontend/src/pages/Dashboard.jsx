@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Dashboard.css";
 
-const API = "http://localhost:8080";
+const API = "";
 
 async function request(path, signal) {
   const response = await fetch(`${API}${path}`, {

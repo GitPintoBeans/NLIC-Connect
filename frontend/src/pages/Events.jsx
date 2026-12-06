@@ -17,7 +17,7 @@ function Events() {
    * Retrieves event records from the backend when the page loads.
    */
   useEffect(() => {
-    fetch("http://localhost:8080/api/events")
+    fetch("/api/events")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to retrieve events.");
@@ -38,7 +38,7 @@ function Events() {
 
   // Load only this authenticated member's RSVPs.
   useEffect(() => {
-    fetch("http://localhost:8080/api/event-registrations/me", {
+    fetch("/api/event-registrations/me", {
       credentials: "include",
     })
       .then((response) => {
@@ -54,12 +54,12 @@ function Events() {
     setRegistrationError("");
     setSubmittingEventId(event.eventId);
     try {
-      const tokenResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const tokenResponse = await fetch("/api/auth/csrf", {
         credentials: "include",
       });
       if (!tokenResponse.ok) throw new Error("Unable to prepare secure registration.");
       const csrf = await tokenResponse.json();
-      const response = await fetch("http://localhost:8080/api/event-registrations", {
+      const response = await fetch("/api/event-registrations", {
         method: "POST",
         credentials: "include",
         headers: {
@@ -86,13 +86,13 @@ function Events() {
     setRegistrationError("");
     setSubmittingEventId(registration.eventId);
     try {
-      const tokenResponse = await fetch("http://localhost:8080/api/auth/csrf", {
+      const tokenResponse = await fetch("/api/auth/csrf", {
         credentials: "include",
       });
       if (!tokenResponse.ok) throw new Error("Unable to prepare secure cancellation.");
       const csrf = await tokenResponse.json();
       const response = await fetch(
-        `http://localhost:8080/api/event-registrations/${registration.registrationId}`,
+        `/api/event-registrations/${registration.registrationId}`,
         { method: "DELETE", credentials: "include",
           headers: { [csrf.headerName]: csrf.token } }
       );

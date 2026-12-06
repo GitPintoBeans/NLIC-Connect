@@ -14,7 +14,7 @@ function Navbar() {
   const [loggingOut, setLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
 
-  const API_BASE_URL = "http://localhost:8080";
+  const API_BASE_URL = "";
 
   const getLinkClass = ({ isActive }) =>
     isActive ? "nav-link active" : "nav-link";

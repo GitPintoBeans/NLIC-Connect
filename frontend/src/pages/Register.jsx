@@ -11,7 +11,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  const API_BASE_URL = "http://localhost:8080";
+  const API_BASE_URL = "";
 
   function handleChange(event) {
     const { name, value } = event.target;
