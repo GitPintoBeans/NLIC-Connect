@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../assets/nlic-logo.png";
@@ -26,14 +25,11 @@ function Navbar() {
 
     async function loadMember() {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/auth/me`,
-          {
-            method: "GET",
-            credentials: "include",
-            signal: controller.signal,
-          }
-        );
+        const response = await fetch(`${API_BASE_URL}/api/auth/me`, {
+          method: "GET",
+          credentials: "include",
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("No authenticated session.");
@@ -91,13 +87,10 @@ function Navbar() {
 
     try {
       // Get a CSRF token associated with the session.
-      const csrfResponse = await fetch(
-        `${API_BASE_URL}/api/auth/csrf`,
-        {
-          method: "GET",
-          credentials: "include",
-        }
-      );
+      const csrfResponse = await fetch(`${API_BASE_URL}/api/auth/csrf`, {
+        method: "GET",
+        credentials: "include",
+      });
 
       if (!csrfResponse.ok) {
         throw new Error("Unable to prepare secure logout.");
@@ -106,16 +99,13 @@ function Navbar() {
       const csrf = await csrfResponse.json();
 
       // Send the logout request to Spring Security.
-      const logoutResponse = await fetch(
-        `${API_BASE_URL}/api/auth/logout`,
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            [csrf.headerName]: csrf.token,
-          },
-        }
-      );
+      const logoutResponse = await fetch(`${API_BASE_URL}/api/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          [csrf.headerName]: csrf.token,
+        },
+      });
 
       if (!logoutResponse.ok) {
         throw new Error("Logout failed. Please try again.");
@@ -124,7 +114,6 @@ function Navbar() {
       // Clear member information and return to login.
       setMember(null);
       navigate("/login", { replace: true });
-
     } catch (error) {
       setLogoutError(error.message);
     } finally {
@@ -134,7 +123,11 @@ function Navbar() {
 
   return (
     <header className="navbar">
-      <div className="brand">
+      <NavLink
+        to="/"
+        className="brand"
+        aria-label="Visit the public church website"
+      >
         <img
           src={logo}
           alt="New Life in Christ Ministries"
@@ -145,11 +138,11 @@ function Navbar() {
           <strong>NEW LIFE IN CHRIST</strong>
           <span>MINISTRIES</span>
         </div>
-      </div>
+      </NavLink>
 
       <nav className="nav-links">
-        <NavLink to="/" end className={getLinkClass}>
-          HOME
+        <NavLink to="/dashboard" end className={getLinkClass}>
+          DASHBOARD
         </NavLink>
 
         <NavLink to="/events" className={getLinkClass}>
@@ -174,54 +167,40 @@ function Navbar() {
           </NavLink>
         )}
 
-        {member?.roles?.some((role) => ["ROLE_ADMIN", "ROLE_LEADER"].includes(role)) && (
+        {member?.roles?.some((role) =>
+          ["ROLE_ADMIN", "ROLE_LEADER"].includes(role),
+        ) && (
           <NavLink to="/manage/events" className={getLinkClass}>
             MANAGE EVENTS
           </NavLink>
         )}
 
         {member?.roles?.some((role) =>
-          ["ROLE_ADMIN", "ROLE_LEADER"].includes(role)
+          ["ROLE_ADMIN", "ROLE_LEADER"].includes(role),
         ) && (
-          <NavLink
-            to="/manage/new-life-path"
-            className={getLinkClass}
-          >
+          <NavLink to="/manage/new-life-path" className={getLinkClass}>
             MANAGE PATH
           </NavLink>
         )}
 
         {member?.roles?.some((role) =>
-          ["ROLE_ADMIN", "ROLE_LEADER"].includes(role)
+          ["ROLE_ADMIN", "ROLE_LEADER"].includes(role),
         ) && (
-          <NavLink
-            to="/manage/volunteer"
-            className={getLinkClass}
-          >
+          <NavLink to="/manage/volunteer" className={getLinkClass}>
             MANAGE VOLUNTEERS
           </NavLink>
         )}
       </nav>
 
       <div className="member-badge">
-        <span className="member-avatar">
-          {getInitials(member?.email)}
-        </span>
+        <span className="member-avatar">{getInitials(member?.email)}</span>
 
         <div>
           <strong>
-            {loading
-              ? "Loading..."
-              : member
-              ? member.email
-              : "Not Signed In"}
+            {loading ? "Loading..." : member ? member.email : "Not Signed In"}
           </strong>
 
-          <small>
-            {member
-              ? getRoleLabel(member.roles)
-              : "Guest"}
-          </small>
+          <small>{member ? getRoleLabel(member.roles) : "Guest"}</small>
         </div>
       </div>
 

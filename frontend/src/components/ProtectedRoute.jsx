@@ -100,7 +100,7 @@ function ProtectedRoute({ requiredRole = null }) {
         </p>
 
         <Link
-          to="/"
+          to="/dashboard"
           style={{
             color: "#805811",
             fontWeight: 700,
