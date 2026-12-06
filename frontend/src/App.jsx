@@ -11,6 +11,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminMembers from "./pages/AdminMembers";
 import PrayerRequests from "./pages/PrayerRequests";
 import Volunteer from "./pages/Volunteer";
+import ManageVolunteer from "./pages/ManageVolunteer";
 import NewLifePath from "./pages/NewLifePath";
 import ManageNewLifePath from "./pages/ManageNewLifePath";
 import AuthPortal from "./pages/AuthPortal";
@@ -51,6 +52,11 @@ function App() {
               path="/manage/new-life-path"
               element={<ManageNewLifePath />}
             />
+            <Route
+              path="/manage/volunteer"
+              element={<ManageVolunteer />}
+            />
+
           </Route>
           {/* Administrator-only application pages */}
           <Route element={

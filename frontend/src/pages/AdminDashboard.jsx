@@ -36,7 +36,7 @@ const actions = [
   { to: "/admin/members", icon: "members", label: "Manage Members" },
   { to: "/manage/events", icon: "events", label: "Manage Events" },
   { to: "/prayer", icon: "prayer", label: "View Prayer Requests" },
-  { to: "/volunteer", icon: "volunteer", label: "Volunteer Opportunities" },
+  { to: "/manage/volunteer", icon: "volunteer", label: "Manage Volunteers" },
   { to: "/manage/new-life-path", icon: "path", label: "ManageNew Life Path" },
 ];
 
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
           <Link className="admin-side-link" to="/manage/events"><DashboardIcon name="events" size={18}/> Events</Link>
           <Link className="admin-side-link" to="/prayer"><DashboardIcon name="prayer" size={18}/> Prayer Requests</Link>
           <Link className="admin-side-link" to="/manage/new-life-path"><DashboardIcon name="path" size={18}/> New Life Path</Link>
-          <Link className="admin-side-link" to="/volunteer"><DashboardIcon name="volunteer" size={18}/> Volunteer</Link>
+          <Link className="admin-side-link" to="/manage/volunteer"><DashboardIcon name="volunteer" size={18}/> Volunteer</Link>
           <div className="admin-dashboard-sidebar-foot">Administrative overview<br/>NLIC Connect · Administration</div>
         </aside>
 
@@ -147,7 +147,7 @@ export default function AdminDashboard() {
                   <div className="admin-module-row"><DashboardIcon name="members" size={17}/> Member management <Link to="/admin/members">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="events" size={17}/> Event management <Link to="/manage/events">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="prayer" size={17}/> Prayer requests <Link to="/prayer">Open →</Link></div>
-                  <div className="admin-module-row"><DashboardIcon name="volunteer" size={17}/> Volunteer opportunities <Link to="/volunteer">Open →</Link></div>
+                  <div className="admin-module-row"><DashboardIcon name="volunteer" size={17}/> Volunteer management <Link to="/manage/volunteer">Open →</Link></div>
                   <div className="admin-module-row"><DashboardIcon name="path" size={17}/> New Life Path <Link to="/manage/new-life-path">Open →</Link></div>
                   <p className="admin-panel-caption">Links indicate available pages, not infrastructure uptime.</p>
                 </section>

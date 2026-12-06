@@ -190,6 +190,17 @@ function Navbar() {
             MANAGE PATH
           </NavLink>
         )}
+
+        {member?.roles?.some((role) =>
+          ["ROLE_ADMIN", "ROLE_LEADER"].includes(role)
+        ) && (
+          <NavLink
+            to="/manage/volunteer"
+            className={getLinkClass}
+          >
+            MANAGE VOLUNTEERS
+          </NavLink>
+        )}
       </nav>
 
       <div className="member-badge">

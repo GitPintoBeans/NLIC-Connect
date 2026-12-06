@@ -1,0 +1,186 @@
+
+.volunteer-management {
+  min-width: 0;
+}
+
+.vm-back {
+  display: inline-block;
+  color: #805811;
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+
+.vm-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vm-metric {
+  background: #ffffff;
+  border: 1px solid #dedbd4;
+  border-top: 3px solid #c99528;
+  border-radius: 7px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vm-metric span {
+  color: #615d55;
+  font-size: 0.85rem;
+}
+
+.vm-metric strong {
+  color: #151515;
+  font-size: 2rem;
+}
+
+.vm-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.vm-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.vm-filters input,
+.vm-filters select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #c9c5bc;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #171717;
+  font: inherit;
+}
+
+.volunteer-management .manage-form label {
+  min-width: 0;
+}
+
+.volunteer-management .manage-table-wrap {
+  max-width: 100%;
+}
+
+.vm-table {
+  min-width: 760px;
+}
+
+.vm-secondary {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #68645b;
+  line-height: 1.4;
+}
+
+.vm-status {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.vm-green,
+.vm-completed {
+  background: #e2efe5;
+  color: #267048;
+}
+
+.vm-neutral {
+  background: #eeece8;
+  color: #5d5951;
+}
+
+.vm-signed_up {
+  background: #e5edf6;
+  color: #345a80;
+}
+
+.vm-cancelled {
+  background: #f6e5e5;
+  color: #a13b3b;
+}
+
+.vm-help,
+.vm-mobile-hint {
+  color: #68645b;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.vm-mobile-hint {
+  display: none;
+}
+
+.vm-roster-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.vm-roster-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  background: #f7f6f2;
+  border: 1px solid #dedbd4;
+  border-radius: 5px;
+  padding: 16px;
+  margin: 16px 0 22px;
+  font-size: 0.85rem;
+}
+
+.volunteer-management button:focus-visible,
+.volunteer-management a:focus-visible,
+.volunteer-management input:focus-visible,
+.volunteer-management select:focus-visible,
+.volunteer-management textarea:focus-visible,
+.volunteer-management .manage-table-wrap:focus-visible {
+  outline: 3px solid #986713;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .vm-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .vm-mobile-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .vm-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .vm-metric {
+    padding: 14px;
+  }
+
+  .vm-metric strong {
+    font-size: 1.7rem;
+  }
+}
