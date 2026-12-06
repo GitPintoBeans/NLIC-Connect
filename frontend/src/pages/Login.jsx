@@ -35,7 +35,7 @@ export default function Login() {
         throw new Error("Unable to sign in. Please try again.");
       }
       setPassword("");
-      navigate("/", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setError(err.message || "An unexpected error occurred.");
     } finally {
