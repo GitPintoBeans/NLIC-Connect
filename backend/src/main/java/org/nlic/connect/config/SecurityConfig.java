@@ -113,6 +113,13 @@ public class SecurityConfig {
                         "/api/prayer-requests"
                 ).authenticated()
 
+                // Volunteer management is restricted to authorized
+                // administrators and ministry leaders.
+                .requestMatchers(
+                        "/api/volunteer/management",
+                        "/api/volunteer/management/**"
+                ).hasAnyRole("ADMIN", "LEADER")
+
                 // Authenticated members can view
                 // their own volunteer signup history.
                 .requestMatchers(

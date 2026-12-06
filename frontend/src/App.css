@@ -1379,6 +1379,151 @@ a {
     opacity: 1;
   }
 
+  /* Volunteer participation history */
+
+  .volunteer-refresh {
+    padding: 10px 16px;
+    margin-bottom: 22px;
+    border: 1px solid #b5a17c;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #805811;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .volunteer-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .volunteer-history {
+    margin-top: 40px;
+    padding: 28px;
+    background: #ffffff;
+    color: #151515;
+    border: 1px solid #dedbd4;
+    border-top: 4px solid #c99528;
+    border-radius: 7px;
+  }
+
+  .volunteer-history h2 {
+    font-family: Georgia, serif;
+    font-size: 1.65rem;
+    margin: 8px 0 14px;
+  }
+
+  .volunteer-history-note {
+    color: #68645b;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .volunteer-history-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+  }
+
+  .volunteer-history-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f7f6f2;
+    border: 1px solid #dedbd4;
+    border-radius: 5px;
+    padding: 16px;
+  }
+
+  .volunteer-history-metric span {
+    color: #615d55;
+    font-size: 0.8rem;
+  }
+
+  .volunteer-history-metric strong {
+    font-size: 1.8rem;
+    color: #151515;
+  }
+
+  .volunteer-history-list {
+    margin-bottom: 20px;
+  }
+
+  .volunteer-history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #dedbd4;
+  }
+
+  .volunteer-history-row > div {
+    min-width: 0;
+    flex: 1 1 180px;
+    overflow-wrap: anywhere;
+  }
+
+  .volunteer-history-row strong {
+    font-size: 0.95rem;
+  }
+
+  .volunteer-history-row small {
+    display: block;
+    margin-top: 5px;
+    color: #68645b;
+    font-size: 0.8rem;
+  }
+
+  .volunteer-history-status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .volunteer-history-signed_up {
+    background: #e5edf6;
+    color: #345a80;
+  }
+
+  .volunteer-history-completed {
+    background: #e2efe5;
+    color: #267048;
+  }
+
+  .volunteer-history-cancelled {
+    background: #f6e5e5;
+    color: #a13b3b;
+  }
+
+  .volunteer-page button:focus-visible {
+    outline: 3px solid #986713;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .volunteer-history {
+      padding: 16px;
+    }
+
+    .volunteer-history-metrics {
+      gap: 8px;
+    }
+
+    .volunteer-history-metric {
+      padding: 10px;
+    }
+
+    .volunteer-history-metric strong {
+      font-size: 1.4rem;
+    }
+  }
+
   /* =========================================
     RESPONSIVE NAVIGATION IMPROVEMENTS
     ========================================= */

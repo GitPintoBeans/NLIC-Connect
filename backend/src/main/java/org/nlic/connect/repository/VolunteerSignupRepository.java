@@ -1,32 +1,24 @@
+
 package org.nlic.connect.repository;
 
 import org.nlic.connect.model.VolunteerSignup;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
- * Repository for querying and verifying volunteer signup records.
+ * Repository for volunteer signup persistence,
+ * member history, and leadership roster management.
+ *
+ * @author James Pinto
  */
 public interface VolunteerSignupRepository
         extends JpaRepository<VolunteerSignup, Long> {
 
-    /**
-     * Finds all signups for a user, sorted newest first.
-     *
-     * @param userId the identifier of the user
-     * @return the user's signups ordered by signup date descending
-     */
-    List<VolunteerSignup> findByUserIdOrderBySignupDateDesc(Long userId);
+    List<VolunteerSignup>
+        findByUserIdOrderBySignupDateDesc(Long userId);
 
-    /**
-     * Checks whether a user already has a signup for the specified opportunity with a given status.
-     *
-     * @param userId the identifier of the user
-     * @param opportunityId the identifier of the opportunity
-     * @param status the signup status to match
-     * @return true if a matching signup exists
-     */
     boolean existsByUserIdAndOpportunityIdAndStatus(
             Long userId,
             Long opportunityId,
@@ -34,4 +26,29 @@ public interface VolunteerSignupRepository
     );
 
     long countByStatus(String status);
+
+    /**
+     * Finds an existing signup regardless of its status.
+     */
+    Optional<VolunteerSignup> findByUserIdAndOpportunityId(
+            Long userId,
+            Long opportunityId
+    );
+
+    /**
+     * Retrieves the complete roster for an opportunity.
+     */
+    List<VolunteerSignup>
+        findByOpportunityIdOrderBySignupDateAsc(
+                Long opportunityId
+        );
+
+    /**
+     * Restricts signup retrieval to the specified opportunity.
+     */
+    Optional<VolunteerSignup>
+        findBySignupIdAndOpportunityId(
+                Long signupId,
+                Long opportunityId
+        );
 }
