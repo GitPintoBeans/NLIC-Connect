@@ -31,7 +31,7 @@ public class HealthController {
 
         status.put("status", "UP");
         status.put("application", "NLIC Connect");
-        status.put("phase", "Milestone 4 - Development");
+        status.put("phase", "Milestone 6 - Release");
 
         return status;
     }

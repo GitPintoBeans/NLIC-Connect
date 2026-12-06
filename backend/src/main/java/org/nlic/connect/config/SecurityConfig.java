@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Value;
 
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -29,6 +30,13 @@ import jakarta.servlet.DispatcherType;
  */
 @Configuration
 public class SecurityConfig {
+
+        /**
+     * Frontend origin permitted to communicate
+     * with the application API.
+     */
+    @Value("${nlic.cors.allowed-origin:http://localhost:5173}")
+    private String allowedOrigin = "http://localhost:5173";
 
     /**
      * Defines access control and security rules.
@@ -232,10 +240,10 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /**
-     * Allows the React development server to communicate
-     * with Spring Boot using session cookies.
-     */
+        /**
+         * Configures the permitted frontend origin for
+         * local development and production deployment.
+         */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -243,7 +251,7 @@ public class SecurityConfig {
                 new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+        List.of(allowedOrigin)
         );
 
         configuration.setAllowedMethods(

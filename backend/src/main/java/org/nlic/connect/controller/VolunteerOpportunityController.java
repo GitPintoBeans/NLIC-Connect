@@ -7,12 +7,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * REST controller for retrieving currently available volunteer opportunities.
- * Provides the public API used by the frontend to display open opportunities.
+ * REST controller for retrieving available
+ * volunteer opportunities for authenticated members.
+ *
+ * Access control is managed centrally by Spring Security.
  */
 @RestController
 @RequestMapping("/api/volunteer/opportunities")
-@CrossOrigin(origins = "http://localhost:5173")
 public class VolunteerOpportunityController {
 
     private final VolunteerOpportunityService service;
